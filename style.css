@@ -1,0 +1,60 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: antiquewhite;
+    padding: 40px 200px;
+}
+hr {
+    margin: 20px 0px;
+    border: 1px solid black
+}
+.block {
+    border: 2px solid black;
+    /*height: 600px;*/
+    display: flex;
+    /*flex-direction: row-reverse; в линию в обратную сторону*/
+   /* flex-direction: column; в колонку*/
+   /*justify-content: space-evenly;*/
+  flex-wrap: wrap;
+   /*gap: 10px 50px;/* отступы между карточками*/
+   /*padding: 15px;*/
+   /*overflow: auto; скролинг*/
+  /* align-items: flex-end; прижать к низу/к верху*/
+  /*align-content: flex-start;*/
+  /*align-items: center;*/
+}
+.card {
+   /* flex-shrink: 1;*/
+    flex-grow: 0;
+    width: 250px;
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 20px;
+    background-color: rgb(205, 178, 231);
+    height: 150px;
+}
+.text {
+    margin: 20px;
+    font-size: 22px;
+    line-height: 2;
+    text-align: justify;
+}
+.c1 {
+order: 1;
+}
+.c2 {
+    order: 3;
+   /* align-self: flex-start;*/
+   /*flex-grow: 1;*/
+}
+.c3 {
+    order: 2;
+   /* flex-grow: 3;*/
+}
+.c4{
+    order: 4;
+
+}
