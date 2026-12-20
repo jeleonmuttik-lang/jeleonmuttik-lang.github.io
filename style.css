@@ -1,0 +1,278 @@
+
+:root {
+  --bg: #f8f9fa;
+  --text: #000000;
+  --accent: #2563eb;
+  --radius: 32px;
+  --gap: 24px;
+  --font-head: 'Urbanist_Bold';
+  --font-base: 'Urbanist_medium'; 
+  --muted: #6b7280;
+}
+
+@font-face {
+  font-family: 'Urbanist_Bold';
+  src: url('./font/Urbanist-Bold.woff2') format('woff2'),
+       url('./font/Urbanist-Bold.woff') format('woff'),
+       url('./font/Urbanist-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Urbanist_medium';
+  src: url('./font/Urbanist-Medium.woff2') format('woff2'),
+       url('./font/Urbanist-Medium.woff') format('woff'),
+       url('./font/Urbanist-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.page {
+  max-width: 1200px;
+  min-width: 380px;
+  width: 100%;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 48px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  border: 1px solid #e5e7eb;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.subtitle {
+  font-family: var(--font-base);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.left {
+  width: 34px;
+  height: 34px;
+  color: white;
+}
+
+.nav-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background: #CDCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.5s;
+  position: relative;
+}
+
+.icon.plane { 
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  width: 20px; 
+  height: 20px; 
+  fill: currentColor; 
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0; 
+  transition: transform 1s ease, opacity 2s ease; 
+}
+
+
+/* Стрелка уезжает вправо при наведении на кнопку next */
+.nav-btn.next:hover .right { 
+  transform: translateX(30px) scale(0.8); 
+  opacity: 0; 
+} 
+
+/* Стрелка уезжает влево при наведении на кнопку prev */
+.nav-btn.prev:hover .left { 
+  transform: translateX(-30px) scale(0.8); 
+  opacity: 0; 
+} 
+
+/* Самолёт появляется и летит вправо при наведении на next */
+.nav-btn.next:hover .icon.plane { 
+  transform: translate(-50%, -50%) translateX(60px) scale(1); 
+  opacity: 1;
+}
+
+/* Самолёт появляется и летит влево при наведении на prev */
+.nav-btn.prev:hover .icon.plane { 
+  transform: translate(-50%, -50%) translateX(-60px) scale(1) rotate(180deg); 
+  opacity: 1;
+}
+
+/* Анимация полёта самолёта вправо */
+@keyframes flyRight {
+  0% {
+    transform: translate(-50%, -50%) translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translateX(80px) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Анимация полёта самолёта влево */
+@keyframes flyLeft {
+  0% {
+    transform: translate(-50%, -50%) translateX(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translateX(-80px) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+}
+ 
+
+/* Применение анимации */
+.nav-btn.next:hover .icon.plane.flying {
+  animation: flyRight 0.6s ease-out forwards;
+}
+
+.nav-btn.prev:hover .icon.plane.flying {
+  animation: flyLeft 0.6s ease-out forwards;
+}
+
+.nav-btn.next:hover,
+.nav-btn.prev:hover {
+  background: #4169E1;
+}
+
+.nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cards {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 16px;
+}
+
+.cards::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  width: 490px;
+  height: 566px;
+  scroll-snap-align: start;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+}
+
+.location {
+  font-family: var(--font-base);
+  font-size: 24px;
+  color: var("--muted");
+  letter-spacing: 0.5px;
+}
+
+.name {
+  font-family: var(--font-head);
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+/* === Адаптив под 1200 → 380 px === */
+
+@media (max-width: 1200px) {
+  .head { max-width: 1000px; padding: 40px; }
+  .title { font-size: 30px; }
+  .card-image { height: 240px; }
+  .name { font-size: 18px; }
+}
+
+@media (max-width: 1024px) {
+  .head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .title { font-size: 28px; }
+  .card-image { height: 220px; }
+  .name { font-size: 17px; }
+  .nav-btn { width: 50px; height: 50px; }
+  .nav-btn svg { width: 16px; height: 16px; }
+}
+
+@media (max-width: 768px) {
+  :root { --gap: 16px; }
+  .head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .title { font-size: 26px; }
+  .nav-btn { width: 40px; height: 40px; }
+  .nav-btn svg { width: 16px; height: 16px; }
+  .card-image { height: 200px; }
+  .name { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  :root { --gap: 12px; }
+  .head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .title { font-size: 24px; }
+  .subtitle { font-size: 13px; }
+  .card { flex-basis: 100%; min-width: 280px; }
+  .card-image { height: 180px; }
+  .name { font-size: 16px; }
+}
